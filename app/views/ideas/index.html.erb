@@ -1,16 +1,12 @@
-<p style="color: green"><%= notice %></p>
+<p class="text-success"><%= notice %></p>
 
-<% content_for :title, "Ideas" %>
-
-<h1>Ideas</h1>
-
-<div id="ideas">
-  <% @ideas.each do |idea| %>
-    <%= render idea %>
-    <p>
-      <%= link_to "Show this idea", idea %>
-    </p>
-  <% end %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Ideas</h1>
+  <%= link_to "Add a new idea", new_idea_path, class: "btn btn-primary" %>
 </div>
 
-<%= link_to "New idea", new_idea_path %>
+<div id="ideas" class="list-group">
+  <% @ideas.each do |idea| %>
+    <%= render idea %>
+  <% end %>
+</div>
