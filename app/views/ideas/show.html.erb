@@ -16,3 +16,19 @@
   <%= link_to "Back to ideas", ideas_path, class: "btn btn-outline-secondary" %>
   <%= button_to "Destroy this idea", @idea, method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Are you sure?" } } %>
 </div>
+
+<h2 class="mt-5">Comments</h2>
+<% if @comments.any? %>
+  <% @comments.each do |comment| %>
+    <div class="border rounded p-3 mb-2">
+      <strong><%= comment.user_name %></strong>
+      <p class="mb-2"><%= comment.body %></p>
+      <%= button_to "Delete", idea_comment_path(@idea, comment), method: :delete, class: "btn btn-sm btn-outline-danger", form: { data: { turbo_confirm: "Are you sure?" } } %>
+    </div>
+  <% end %>
+<% else %>
+  <p>No comments found.</p>
+<% end %>
+
+<h2 class="mt-4">Add a new comment</h2>
+<%= render partial: "comments/form", locals: { idea: @idea } %>
